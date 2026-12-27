@@ -1613,6 +1613,8 @@ public partial class PdfViewerWindow : Window, INotifyPropertyChanged
     private void NavigateAsync(int delta)
     {
         _lastNavigationDelta = delta; // Track navigation direction
+
+        // TODO: include check with json file?
         var newPage = CurrentPageNumber + delta;
         
         if (_currentPdfMetaData != null)

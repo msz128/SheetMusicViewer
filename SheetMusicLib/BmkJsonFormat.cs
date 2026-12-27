@@ -8,6 +8,9 @@ namespace SheetMusicLib
     /// </summary>
     public class BmkJsonFormat
     {
+        [JsonPropertyName("pageList")]
+        public List<int> PageList { get; set; } = new();
+
         [JsonPropertyName("version")]
         public int Version { get; set; } = 1;
 

@@ -11,6 +11,11 @@ namespace SheetMusicLib
     /// </summary>
     public class PdfMetaDataReadResult
     {
+        /// Optional ordered list of pages for musical navigation
+        /// </summary>
+        public List<int> PageList { get; set; } = new();
+
+
         /// <summary>
         /// Full path to the PDF file or singles folder
         /// </summary>
@@ -1171,6 +1176,7 @@ namespace SheetMusicLib
 
             var result = new PdfMetaDataReadResult
             {
+                PageList = bmkJson.PageList ?? new List<int>(),
                 FullPathFile = fullPathPdfFileOrSinglesFolder,
                 IsSinglesFolder = isSingles,
                 IsDirty = false,
@@ -1785,6 +1791,7 @@ namespace SheetMusicLib
         {
             var jsonData = new BmkJsonFormat
             {
+                PageList = metadata.PageList,
                 Version = 1,
                 LastWrite = DateTime.Now,
                 LastPageNo = metadata.LastPageNo,
