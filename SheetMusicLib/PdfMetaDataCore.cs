@@ -13,7 +13,7 @@ namespace SheetMusicLib
     {
         /// Optional ordered list of pages for musical navigation
         /// </summary>
-        public List<int> PageList { get; set; } = new();
+        public List<int> PageList { get; set; }
 
 
         /// <summary>
