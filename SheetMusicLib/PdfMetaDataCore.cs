@@ -1,3 +1,5 @@
+
+using System;
 using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.Text.Json;
@@ -579,7 +581,6 @@ namespace SheetMusicLib
                         Debug.WriteLine($"PdfMetaDataCore: Auto-saved {savedCount} new JSON metadata files");
                     }
                 }
-                
                 return result;
             }
 
@@ -758,7 +759,6 @@ namespace SheetMusicLib
                     return cntItems;
                 }
             });
-
             return (lstPdfMetaFileData, lstFolders);
         }
 

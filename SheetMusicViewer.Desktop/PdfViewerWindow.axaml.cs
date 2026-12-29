@@ -317,6 +317,9 @@ public partial class PdfViewerWindow : Window, INotifyPropertyChanged
 
     private async Task OnWindowLoadedAsync()
     {
+        List<int> values = [1, 2, 3, 4, 5];
+        Console.WriteLine(string.Join(", ", values));
+        Console.WriteLine("hellow");
         try
         {
             Title = MyAppName;
@@ -1615,6 +1618,11 @@ public partial class PdfViewerWindow : Window, INotifyPropertyChanged
         _lastNavigationDelta = delta; // Track navigation direction
 
         // TODO: include check with json file?
+        List<int> PageList = _currentPdfMetaData.PageList;
+        if (PageList.Any())
+        {
+            // TODO interpretiere CurrentPageNumber als Index und gehe einen Index in Pagelist weiter
+        }
         var newPage = CurrentPageNumber + delta;
         
         if (_currentPdfMetaData != null)
