@@ -1411,6 +1411,7 @@ namespace SheetMusicLib
             }
 
             // Validate last page number is in range
+            // TODO maxPageNum aendern?
             var maxPageNum = result.PageNumberOffset + result.VolumeInfoList.Sum(v => v.NPagesInThisVolume);
             if (result.LastPageNo < result.PageNumberOffset || result.LastPageNo >= maxPageNum)
             {
